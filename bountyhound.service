@@ -1,0 +1,37 @@
+[Unit]
+Description=BountyHound Automated Bug Bounty Pipeline
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/bountyhound
+ExecStart=/root/bountyhound/venv/bin/python3 bountyhound.py
+Restart=always
+RestartSec=10
+
+# Platform API keys
+Environment=H1_USERNAME=
+Environment=H1_API_TOKEN=
+Environment=YWH_API_TOKEN=
+Environment=INTIGRITI_API_TOKEN=
+
+# Email notifications
+Environment=SMTP_HOST=smtp.gmail.com
+Environment=SMTP_PORT=587
+Environment=SMTP_USER=
+Environment=SMTP_PASS=
+Environment=NOTIFY_EMAIL=
+
+# Telegram (optional)
+Environment=TELEGRAM_BOT_TOKEN=
+Environment=TELEGRAM_CHAT_ID=
+
+# Discord (optional)
+Environment=DISCORD_WEBHOOK=
+
+# Monitor interval (seconds)
+Environment=MONITOR_INTERVAL=60
+
+[Install]
+WantedBy=multi-user.target

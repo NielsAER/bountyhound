@@ -1,0 +1,61 @@
+# ═══════════════════════════════════════════════════════════
+# BountyHound — Configuration
+# ═══════════════════════════════════════════════════════════
+# You can also use environment variables (see README)
+
+monitoring:
+  interval_seconds: 60        # How often to check platforms
+  paid_only: true             # Only paid programs
+  min_bounty: 0               # Minimum bounty threshold ($)
+
+platforms:
+  hackerone:
+    enabled: true
+    username: ""              # or env: H1_USERNAME
+    api_token: ""             # or env: H1_API_TOKEN
+  bugcrowd:
+    enabled: true
+  yeswehack:
+    enabled: true
+    api_token: ""             # or env: YWH_API_TOKEN
+  intigriti:
+    enabled: true
+    api_token: ""             # or env: INTIGRITI_API_TOKEN
+
+scanning:
+  max_concurrent_scans: 3
+  timeout_per_target_minutes: 30
+  recon:
+    subdomain_enum: true
+    port_scan: true
+    top_ports: 1000
+    content_discovery: true
+  nuclei:
+    severity:
+      - critical
+      - high
+      - medium
+    rate_limit: 150
+    concurrency: 25
+
+notifications:
+  email:
+    enabled: false
+    smtp_host: "smtp.gmail.com"   # or env: SMTP_HOST
+    smtp_port: 587                # or env: SMTP_PORT
+    smtp_user: ""                 # or env: SMTP_USER
+    smtp_pass: ""                 # or env: SMTP_PASS
+    to: ""                        # or env: NOTIFY_EMAIL
+  telegram:
+    enabled: false
+    bot_token: ""                 # or env: TELEGRAM_BOT_TOKEN
+    chat_id: ""                   # or env: TELEGRAM_CHAT_ID
+  discord:
+    enabled: false
+    webhook_url: ""               # or env: DISCORD_WEBHOOK
+
+reporting:
+  output_dir: "./reports/"
+
+database:
+  path: "data/bountyhound.db"
